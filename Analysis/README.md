@@ -186,10 +186,29 @@ ls Final/
 
 | Problem | Fix |
 |---------|-----|
-| All rows show "N/A" | Add `fitcheck_evidence` for that role, re-run |
+| AI_ANALYSIS shows "N/A" status | **Expected behavior** - detailed evidence requires manual curation in `fitcheck_evidence`. Scores are still valid. |
 | `PermissionError` on CSV | Close file in Excel, re-run |
 | Score seems too low | Check SAP multiplier activation (TRUE_SAP_KEYS < 30) |
 | Candidate file not found | Verify slug or use full path |
+
+### Understanding AI_ANALYSIS Status Columns
+
+The AI_ANALYSIS CSV files have two modes:
+
+**Mode 1: With Curated Evidence** (requires manual work)
+- Status column shows: ✅ (met), ⚠️ (partial), ❌ (gap)
+- Candidate assessment shows detailed evidence from CV
+- Requires populating `fitcheck_evidence` in candidate JSON
+
+**Mode 2: Without Curated Evidence** (default, automatic)
+- Status column shows: "N/A"
+- Candidate assessment shows: "Evidence not curated for this role"
+- **This is normal** - the scoring system still works using competencies/deliverables
+- The overall score (shown in METADATA row) is still accurate
+
+**Current State**: All candidates use Mode 2 (automatic scoring without manual evidence curation). The scores are valid and reliable - the "N/A" status simply means we haven't manually documented which CV sentences prove each requirement.
+
+**To enable Mode 1**: Add detailed evidence to the candidate JSON's `fitcheck_evidence` section (see Step 5 in Standard Workflow).
 
 ---
 
