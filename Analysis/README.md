@@ -82,15 +82,45 @@ python run_candidate.py {candidate_slug}
 ### Step 4: Review Top Roles
 Check `Final/SCORE_*.csv` for best matches (score ≥ 70).
 
-### Step 5: Curate Evidence (Optional)
+### Step 5: Curate Evidence (Optional - Required for Detailed Status)
+**IMPORTANT**: This step is OPTIONAL but REQUIRED if you want ✅/⚠️/❌ status indicators in AI_ANALYSIS CSV files.
+
+**Without this step:**
+- Scores remain valid (calculated from competencies)
+- AI_ANALYSIS shows "N/A" status (expected behavior)
+- System works for filtering/ranking candidates
+
+**With this step:**
+- AI_ANALYSIS shows ✅/⚠️/❌ for each requirement
+- Detailed CV evidence mapped to requirements
+- Audit-ready compliance documentation
+
+**Time Investment**: ~2-4 hours per role to manually map CV evidence to requirements.
+
 For top 2-3 roles, add detailed evidence to JSON:
 ```json
 {
   "fitcheck_evidence": {
     "23": {
-      "activites": [...],
-      "biens_livrables": [...],
-      "attentes": [...]
+      "activites": [
+        {
+          "requirement": "Agir à titre de responsable de l'installation...",
+          "assessment": "✅ Alberta Health project: 24 months managing SQL Server environments"
+        }
+      ],
+      "biens_livrables": [
+        {
+          "requirement": "Modèles physiques de données",
+          "assessment": "⚠️ Data modeling experience evident but not SQL Server specific"
+        }
+      ],
+      "attentes": [
+        {
+          "requirement": "Posséder un minimum de quatre (4) années...",
+          "status": "✅ MET",
+          "assessment": "9 years total IT experience, 5 years recent"
+        }
+      ]
     }
   }
 }
