@@ -1,0 +1,357 @@
+{
+  "1": {
+    "role_name": "Conseiller en architecture – Intégrateur de solutions – Solutions d’affaires/technologiques",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "2": {
+    "role_name": "Développeur",
+    "niveau": "INTERMÉDIAIRE ET SÉNIOR",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "3": {
+    "role_name": "Conseiller d’affaires – Stratégies analytiques",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "4": {
+    "role_name": "Conseiller en analytique avancée",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "5": {
+    "role_name": "Conseiller en architecture de données",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "6": {
+    "role_name": "Conseiller en architecture de solutions – Entrepôt de données",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "7": {
+    "role_name": "Conseiller en architecture de solutions SAP – Volet ingénierie des données",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "8": {
+    "role_name": "Conseiller en architecture d’entreprise – Volet gouvernance de l’information",
+    "niveau": "EXPERT",
+    "person_days": null
+  },
+  "9": {
+    "role_name": "Conseiller en développement – Entrepôt de données",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": null
+  },
+  "10": {
+    "role_name": "Conseiller en développement – Intelligence d’affaires (BI)",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": null
+  },
+  "11": {
+    "role_name": "Conseiller en gestion des données – Volet administration et gestion des banques de données SQL Server",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 50,
+      "window_years": 5
+    }
+  },
+  "12": {
+    "role_name": "Conseiller en gestion des données – Volet administration et gestion des banques de données Integrate Database Management System (IDMS) et IBM-DB2",
+    "niveau": "SÉNIOR",
+    "person_days": null
+  },
+  "13": {
+    "role_name": "Conseiller en gestion des données SAP – Volet développement SQL – Data Services",
+    "niveau": "SÉNIOR",
+    "person_days": null
+  },
+  "14": {
+    "role_name": "Conseiller de solution – Spécialiste de solution OpenText – Business Center Capture (BCC)",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "15": {
+    "role_name": "Conseiller de solution – Spécialiste de solution OpenText – Document Presentment (DP) pour SAP",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "16": {
+    "role_name": "Conseiller de solution – Spécialiste solution OpenText – Extended ECM (xECM)",
+    "niveau": "SÉNIOR",
+    "person_days": null
+  },
+  "17": {
+    "role_name": "Conseiller de solution – Spécialiste de solution OpenText – Records Management (RM)",
+    "niveau": "SÉNIOR",
+    "person_days": null
+  },
+  "18": {
+    "role_name": "Développeur – Spécialiste Emma Case (ABAP, Workflow SAP et Business Process Exception Management (BPEM))",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "19": {
+    "role_name": "Conseiller en architecture technologique – Volet Composant applicatif OpenText",
+    "niveau": "INTERMÉDIAIRE ET EXPERT",
+    "person_days": {
+      "threshold": 720,
+      "window_years": 5
+    }
+  },
+  "20": {
+    "role_name": "Conseiller en architecture technologique – Volet Composant applicatif BASIS",
+    "niveau": "INTERMÉDIAIRE, SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 720,
+      "window_years": 5
+    }
+  },
+  "21": {
+    "role_name": "Conseiller en composantes progicielles – Administrateur (SAP BASIS)",
+    "niveau": "INTERMÉDIAIRE, SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "22": {
+    "role_name": "Conseiller en composantes progicielles – Administrateur OpenText",
+    "niveau": "INTERMÉDIAIRE ET SÉNIOR",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "23": {
+    "role_name": "Conseiller en composantes progicielles – Volet administration et gestion des banques de données (DBA) – Microsoft SQL",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "24": {
+    "role_name": "Conseiller en composantes progicielles – Volet administration et gestion des banques de données (DBA) SAP HANA",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "25": {
+    "role_name": "Coordonnateur de livraisons technologiques",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "26": {
+    "role_name": "Conseiller aux essais – Spécialiste en automatisation et en essais de performance",
+    "niveau": "INTERMÉDIAIRE ET SÉNIOR",
+    "person_days": {
+      "threshold": 220,
+      "window_years": 5
+    }
+  },
+  "27": {
+    "role_name": "Conseiller en contrôle qualité",
+    "niveau": "SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 880,
+      "window_years": 5
+    }
+  },
+  "28": {
+    "role_name": "Conseiller en gestion de la surveillance technologique et applicative",
+    "niveau": "INTERMÉDIAIRE, SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 380,
+      "window_years": 5
+    }
+  },
+  "29": {
+    "role_name": "Conseiller en gestion des essais",
+    "niveau": "INTERMÉDIAIRE",
+    "person_days": {
+      "threshold": 330,
+      "window_years": 5
+    }
+  },
+  "30": {
+    "role_name": "Conseiller en gestion des incidents et des problèmes",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 880,
+      "window_years": 5
+    }
+  },
+  "31": {
+    "role_name": "Conseiller en gestion des niveaux de service",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 660,
+      "window_years": 5
+    }
+  },
+  "32": {
+    "role_name": "Conseiller en gestion des processus ITIL",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 880,
+      "window_years": 5
+    }
+  },
+  "33": {
+    "role_name": "Conseiller en gestion des travaux d’arrière-plan",
+    "niveau": "SÉNIOR",
+    "person_days": null
+  },
+  "34": {
+    "role_name": "Conseiller en gestion d’outils de services numériques – Spécialiste Solution Manager (SOLMAN)",
+    "niveau": "INTERMÉDIAIRE, SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 330,
+      "window_years": 5
+    }
+  },
+  "35": {
+    "role_name": "Conseiller en gestion de la capacité et de la disponibilité",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 660,
+      "window_years": 5
+    }
+  },
+  "36": {
+    "role_name": "Conseiller en surveillance de processus d’affaires",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 660,
+      "window_years": 5
+    }
+  },
+  "37": {
+    "role_name": "Conseiller tactique en exploitation SAP",
+    "niveau": "EXPERT",
+    "person_days": {
+      "threshold": 1320,
+      "window_years": 5
+    }
+  },
+  "38": {
+    "role_name": "Coordonnateur de livraisons",
+    "niveau": "INTERMÉDIAIRE ET SÉNIOR",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "39": {
+    "role_name": "Coordonnateur des changements",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 880,
+      "window_years": 5
+    }
+  },
+  "40": {
+    "role_name": "Coordonnateur des essais",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 660,
+      "window_years": 5
+    }
+  },
+  "41": {
+    "role_name": "Technicien aux essais",
+    "niveau": "INTERMÉDIAIRE ET SÉNIOR",
+    "person_days": {
+      "threshold": 200,
+      "window_years": 5
+    }
+  },
+  "42": {
+    "role_name": "Analyste fonctionnel SAP – Conseiller en processus et solutions (CPS)* – Volet solution",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "43": {
+    "role_name": "Conseiller en architecture de solutions – Volet fonctionnel",
+    "niveau": "SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "44": {
+    "role_name": "Conseiller en architecture de solutions – Volet technique",
+    "niveau": "SÉNIOR ET EXPERT",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "45": {
+    "role_name": "Analyste en sécurité applicative (généraliste) – SAP (S/4 HANA / BW HANA / Fiori / PO / BOBJ / Data Services)",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "46": {
+    "role_name": "Conseiller en solution de sécurité – Spécialiste en sécurité de la solution Governance, Risk and Compliance (GRC) – SAP – Process Control",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "47": {
+    "role_name": "Conseiller en solution de sécurité – Spécialiste en sécurité de la solution OpenText",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "48": {
+    "role_name": "Conseiller en solution de sécurité – Spécialiste Governance, Risk and Compliance/Access Control – SAP",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  },
+  "49": {
+    "role_name": "Analyste d’affaires – Conseiller en processus et solutions (CPS)* – Volet processus",
+    "niveau": "SÉNIOR ET EXPERT",
+    "person_days": null
+  },
+  "50": {
+    "role_name": "Chef de projet SAP",
+    "niveau": "SÉNIOR",
+    "person_days": {
+      "threshold": 480,
+      "window_years": 5
+    }
+  }
+}

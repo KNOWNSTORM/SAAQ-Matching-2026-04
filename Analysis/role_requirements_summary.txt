@@ -1,0 +1,92 @@
+================================================================================
+SAAQ Role Requirements Parsing Summary
+================================================================================
+
+Total roles: 50
+Roles with person-days requirements: 35
+Roles without person-days requirements: 15
+
+Coverage: 70.0%
+
+================================================================================
+Person-Days Thresholds Distribution
+================================================================================
+
+50 person-days: 1 roles
+  Role IDs: 11
+
+200 person-days: 8 roles
+  Role IDs: 2, 18, 21, 22, 23, 24, 38, 41
+
+220 person-days: 1 roles
+  Role IDs: 26
+
+330 person-days: 2 roles
+  Role IDs: 29, 34
+
+380 person-days: 1 roles
+  Role IDs: 28
+
+480 person-days: 11 roles
+  Role IDs: 14, 15, 25, 42, 43, 44, 45, 46, 47, 48, 50
+
+660 person-days: 4 roles
+  Role IDs: 31, 35, 36, 40
+
+720 person-days: 2 roles
+  Role IDs: 19, 20
+
+880 person-days: 4 roles
+  Role IDs: 27, 30, 32, 39
+
+1320 person-days: 1 roles
+  Role IDs: 37
+
+================================================================================
+Roles Without Person-Days Requirements
+================================================================================
+
+Role #1: Conseiller en architecture – Intégrateur de solutions – Solutions d’affaires/technologiques
+  Niveau: EXPERT
+
+Role #3: Conseiller d’affaires – Stratégies analytiques
+  Niveau: EXPERT
+
+Role #4: Conseiller en analytique avancée
+  Niveau: EXPERT
+
+Role #5: Conseiller en architecture de données
+  Niveau: EXPERT
+
+Role #6: Conseiller en architecture de solutions – Entrepôt de données
+  Niveau: EXPERT
+
+Role #7: Conseiller en architecture de solutions SAP – Volet ingénierie des données
+  Niveau: EXPERT
+
+Role #8: Conseiller en architecture d’entreprise – Volet gouvernance de l’information
+  Niveau: EXPERT
+
+Role #9: Conseiller en développement – Entrepôt de données
+  Niveau: INTERMÉDIAIRE
+
+Role #10: Conseiller en développement – Intelligence d’affaires (BI)
+  Niveau: INTERMÉDIAIRE
+
+Role #12: Conseiller en gestion des données – Volet administration et gestion des banques de données Integrate Database Management System (IDMS) et IBM-DB2
+  Niveau: SÉNIOR
+
+Role #13: Conseiller en gestion des données SAP – Volet développement SQL – Data Services
+  Niveau: SÉNIOR
+
+Role #16: Conseiller de solution – Spécialiste solution OpenText – Extended ECM (xECM)
+  Niveau: SÉNIOR
+
+Role #17: Conseiller de solution – Spécialiste de solution OpenText – Records Management (RM)
+  Niveau: SÉNIOR
+
+Role #33: Conseiller en gestion des travaux d’arrière-plan
+  Niveau: SÉNIOR
+
+Role #49: Analyste d’affaires – Conseiller en processus et solutions (CPS)* – Volet processus
+  Niveau: SÉNIOR ET EXPERT

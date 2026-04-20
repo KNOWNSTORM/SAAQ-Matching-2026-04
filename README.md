@@ -1,6 +1,21 @@
 # SAAQ Role Matching System - Complete Guide
 
+**Version**: 1.0.1 (2026-04-17)
 **Automated candidate-to-job scoring pipeline for 50 IT roles in the SAAQ CRW87206 staffing RFP.**
+
+---
+
+## ⚠️ IMPORTANT: Agent Instructions
+
+**If you are an LLM agent working on this project, you MUST read [`.bob/skills/README.md`](.bob/skills/README.md) FIRST.**
+
+That file contains:
+- How to use the skill system correctly
+- Token efficiency strategies
+- Workflow execution rules
+- Common mistakes to avoid
+
+**DO NOT** improvise workflows or skip documented procedures. The skills system is designed for step-by-step execution with just-in-time documentation loading.
 
 ---
 
@@ -21,6 +36,7 @@
 13. [Troubleshooting](#troubleshooting)
 14. [Technical Architecture](#technical-architecture)
 15. [Tips & Best Practices](#tips--best-practices)
+16. [Available Skills](#available-skills)
 
 ---
 
@@ -54,6 +70,9 @@ python run_candidate.py jane
 
 # 6. Generate detailed reports
 python run_candidate.py jane --user-role 8
+
+# 7. Generate executive positioning report (NEW - 2026-04-17)
+python generate_executive_report.py jane --top-role
 ```
 
 ---
@@ -65,13 +84,13 @@ python run_candidate.py jane --user-role 8
 - **Weighted scoring**: 45% skills, 30% experience, 15% deliverables, 10% seniority
 - **SAP penalty system**: Adjusts scores based on SAP experience gaps
 - **Detailed evidence tracking**: Maps CV content to role requirements
-- **CSV reports**: All roles ranked + detailed analysis for top roles
+- **CSV/PDF/Markdown reports**: All roles ranked + detailed analysis + executive positioning
 
 ### Key Features
 - ✅ **Evidence-based** - No inflation, CV-traceable only
 - ✅ **58 competency keys** - Strategic, architecture, analytics, SAP, leadership
 - ✅ **50 role profiles** - All roles from SAAQ RFP with scoring weights
-- ✅ **3 output CSVs** - All roles ranked + detailed analysis
+- ✅ **5 output formats** - CSV (ranked/detailed), PDF (professional), Markdown (executive)
 - ✅ **Validation system** - Catches errors in JSON structure
 
 ### Score Tiers
@@ -97,10 +116,12 @@ Competency Scores (0-100)
     ↓ JSON file creation
 candidate.json
     ↓ run_candidate.py
-Output CSVs
-    ├─ SCORE_*.csv (all roles)
-    ├─ AI_ANALYSIS_*.csv (best role)
-    └─ USER_ANALYSIS_*.csv (chosen role)
+Output Files
+    ├─ SCORE_*.csv (all 50 roles ranked)
+    ├─ AI_ANALYSIS_*.csv (best role detailed)
+    ├─ USER_ANALYSIS_*.csv (chosen role detailed)
+    ├─ *.pdf (professional report)
+    └─ EXECUTIVE_REPORT_*.md (positioning one-pager)
 ```
 
 ### Processing Pipeline
@@ -111,7 +132,21 @@ Output CSVs
 4. **Run Scorer** - Execute `run_candidate.py`
 5. **Review Top Roles** - Check `SCORE_*.csv` for best matches
 6. **Curate Evidence** - Add detailed evidence for top 2-3 roles
-7. **Generate Reports** - Run with `--user-role` for detailed analysis
+7. **Generate Reports** - Run with `--user-role` for detailed CSV/PDF
+8. **Executive Positioning** - Run `generate_executive_report.py` for Markdown one-pager
+
+### Report Formats
+
+**PDF Reports** (2026-04-16): Automatic with `--user-role` flag
+- Executive-level design, rich tables, MET/PROVEN/GAP indicators
+- Filename: `<Candidate> - <Role Summary> (<DateTime>).pdf`
+- Requires: `pip install reportlab`
+
+**Executive Reports** (2026-04-17): Markdown one-pagers via `generate_executive_report.py`
+- Score breakdown, strengths/gaps, SAP risk assessment
+- Ramp-up estimates, Go/No-Go recommendations, alternative roles
+- Filename: `EXECUTIVE_REPORT_<CANDIDATE>_ROLE_<X>.md`
+- No dependencies (Python stdlib only)
 
 ---
 
@@ -606,6 +641,35 @@ max(candidate["competencies"][k] for k in TRUE_SAP_KEYS) < 30
 **User-specified role analysis**
 
 Same format as AI_ANALYSIS, but for the role specified with `--user-role` flag.
+### 4. PDF Report (NEW - 2026-04-16)
+
+**Professional executive-level PDF report**
+
+**Filename**: `<Candidate Name> - <Role Summary> (<DateTime>).pdf`
+
+**Generated**: Automatically when using `--user-role` flag
+
+**Content**:
+- **Page 1 - Executive Summary**:
+  - Candidate profile overview
+  - Target role information
+  - Overall assessment with color-coded scoring
+  - Detailed score breakdown table
+  
+- **Page 2+ - Detailed Assessment** (if evidence curated):
+  - Activités Principales table (all activities with MET/PARTIAL/GAP)
+  - Biens Livrables table (all deliverables with PROVEN status)
+  - Exigences Minimales table (all requirements with assessments)
+
+**Design Features**:
+- Professional color scheme (dark blue, medium blue, light blue)
+- No emojis (replaced with MET/PROVEN/GAP indicators)
+- Rich visual tables with proper spacing
+- Executive summary level presentation
+- Clear evidence mapping
+
+**Requirements**: `reportlab` library (auto-installed via pip)
+
 
 ---
 
@@ -805,9 +869,41 @@ role_id,role_name,niveau,pdf_page,activites_principales,biens_livrables,exigence
 
 ---
 
+## Available Skills
+
+### SAAQ Cross-Validator (v1.0.1)
+
+**Purpose**: Validate candidate scoring consistency through blind re-analysis and delta reporting.
+
+**Status**: ⚠️ Architecture Flawed - Use for error detection only
+
+**Location**: [`.bob/skills/saaq-cross-validator/`](.bob/skills/saaq-cross-validator/)
+
+**When to Use**:
+- User requests "validate scoring for candidate X"
+- Need to detect gross scoring inconsistencies
+- Calibrating scorer behavior
+- Identifying unclear rubrics
+
+**Known Limitation**: v1.0.0 has single-session context contamination (79.3% exact matches indicate anchoring bias). Measures consistency, NOT reliability.
+
+**Fix Planned**: v1.1.0 dual-session architecture (in progress)
+
+**Documentation**:
+- [Skill README](.bob/skills/saaq-cross-validator/README.md) - Complete documentation
+- [SKILL.md](.bob/skills/saaq-cross-validator/SKILL.md) - Executable workflow
+
+---
+
 ## Version History
 
-### v1.0 (2026-04-14)
+### v1.0.1 (2026-04-17)
+- Added agent instructions section with mandatory skills README reference
+- Documented cross-validator skill (v1.0.1)
+- Consolidated documentation structure
+- Added process hook explanation to Analysis/README.md
+
+### v1.0.0 (2026-04-14)
 - Initial release with complete documentation
 - 50 role profiles from SAAQ RFP
 - Evidence-based scoring system

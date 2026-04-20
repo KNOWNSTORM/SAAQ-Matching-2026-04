@@ -7,7 +7,7 @@
 When a user asks to "analyze a candidate," they mean:
 1. Use the existing Python scripts in `Analysis/`
 2. Follow the documented workflow
-3. Generate the standardized CSV outputs
+3. Generate the standardized outputs (CSV/PDF/Markdown)
 
 **DO NOT** provide manual analysis, summaries, or interpretations unless explicitly requested.
 
@@ -17,26 +17,37 @@ When a user asks to "analyze a candidate," they mean:
 
 ### When User Says: "Analyze candidate X"
 
-**Step 1: Locate the Candidate File**
+**Step 1: Extract CV to Markdown (Quality Assurance)**
 ```bash
-# Check what files exist
+python Analysis/extract_cv_to_md.py Analysis/candidates/{CV_filename}.docx
+```
+**Purpose**: Creates clean Markdown to prevent information loss during JSON creation
+
+**Step 2: Locate the Candidate File**
+```bash
 ls Analysis/candidates/
 ```
 
-**Step 2: Create JSON Profile (if not exists)**
-- Read the CV/DOCX file
+**Step 3: Create JSON Profile (if not exists)**
+- Review the extracted Markdown (from Step 1)
 - Use `Analysis/candidates/template.json` as the structure
 - Score each competency 0-100 based on CV evidence
+- Cross-reference JSON against Markdown to verify completeness
 - Save as `Analysis/candidates/{candidate_slug}.json`
 
-**Step 3: Run the Scoring Engine**
+**Step 4: Run the Scoring Engine**
 ```bash
 python Analysis/run_candidate.py {candidate_slug}
 ```
 
-**Step 4: Present Results**
+**Step 5: Generate Executive Report (NEW - 2026-04-17)**
+```bash
+python Analysis/generate_executive_report.py {candidate_slug} --top-role
+```
+
+**Step 6: Present Results**
 - Show terminal output (top 15 roles)
-- Reference the generated CSV files
+- Reference the generated files (CSV/PDF/Markdown)
 - DO NOT re-interpret the scores manually
 
 ---
@@ -53,6 +64,7 @@ python Analysis/run_candidate.py {candidate_slug}
 ```
 "Running role matching analysis..."
 [execute: python Analysis/run_candidate.py amani]
+[execute: python Analysis/generate_executive_report.py amani --top-role]
 "Results: Top role is #11 with score 81.0/100"
 ```
 
@@ -102,6 +114,8 @@ Total Score = (Skills × 45%) + (Experience × 30%) + (Deliverables × 15%) + (S
 1. **SCORE_{CANDIDATE}.csv** - All 50 roles ranked
 2. **AI_ANALYSIS_{CANDIDATE}_ROLE_{X}.csv** - Best curated role
 3. **USER_ANALYSIS_{CANDIDATE}_ROLE_{Y}.csv** - User-specified role (optional)
+4. **{CANDIDATE} - {ROLE_SUMMARY} ({DATETIME}).pdf** - Professional PDF report (2026-04-16)
+5. **EXECUTIVE_REPORT_{CANDIDATE}_ROLE_{X}.md** - Executive positioning one-pager (2026-04-17)
 
 ---
 
@@ -110,13 +124,20 @@ Total Score = (Skills × 45%) + (Experience × 30%) + (Deliverables × 15%) + (S
 ```
 User Request: "Analyze candidate X"
     ↓
+Extract CV to Markdown (Quality Assurance)
+    python Analysis/extract_cv_to_md.py Analysis/candidates/{CV}.docx
+    ↓
 Does JSON exist in Analysis/candidates/?
     ↓ NO
     Create JSON from CV using template.json
+    Cross-reference against Markdown to verify completeness
     ↓ YES
     Run: python Analysis/run_candidate.py {slug}
     ↓
-Present terminal output + CSV file locations
+Generate Executive Report
+    python Analysis/generate_executive_report.py {slug} --top-role
+    ↓
+Present terminal output + file locations (CSV/PDF/Markdown)
     ↓
 DONE - Wait for user feedback
 ```
@@ -150,11 +171,17 @@ DONE - Wait for user feedback
 ## Quick Reference Commands
 
 ```bash
+# Extract CV to Markdown (Quality Assurance)
+python Analysis/extract_cv_to_md.py Analysis/candidates/{CV_filename}.docx
+
 # List candidates
 ls Analysis/candidates/
 
 # Run analysis
 python Analysis/run_candidate.py {candidate_slug}
+
+# Generate executive report
+python Analysis/generate_executive_report.py {candidate_slug} --top-role
 
 # Run with user-specified role
 python Analysis/run_candidate.py {candidate_slug} --user-role 23
@@ -180,4 +207,30 @@ The scoring engine embeds years of domain expertise, calibrated weights, and val
 ---
 
 ## Version History
+- 2026-04-17: Added executive positioning report generator (Markdown one-pagers)
+- 2026-04-16: Added DOCX to Markdown extraction + PDF report generation
 - 2026-04-14: Initial version based on Amani Sbaa analysis session
+
+---
+
+## Report Enhancements
+
+### PDF Reports (2026-04-16)
+Enhanced `run_candidate.py` with `generate_pdf_report()`:
+- Auto-generates with `--user-role` flag
+- Professional design: Dark blue scheme, rich tables, MET/PROVEN/GAP indicators
+- Library: reportlab | Format: Letter (8.5" × 11") | Margins: 0.6"
+- Filename: `<Candidate> - <Role Summary> (<DateTime>).pdf`
+
+### Executive Reports (2026-04-17)
+Created `generate_executive_report.py` for staffing manager positioning:
+- Markdown one-pagers with score breakdown, strengths/gaps, SAP risk assessment
+- Ramp-up estimates, Go/No-Go recommendations, alternative roles
+- No dependencies (Python stdlib only)
+- Filename: `EXECUTIVE_REPORT_<CANDIDATE>_ROLE_<X>.md`
+
+**Usage**:
+```bash
+python Analysis/run_candidate.py amani --user-role 23  # PDF
+python Analysis/generate_executive_report.py amani --top-role  # Markdown
+```
